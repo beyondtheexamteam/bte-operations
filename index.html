@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>BTE Operations</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="login" hidden>
+  <form id="loginForm">
+    <img class="logo" src="logo.svg" alt="Beyond the Exam logo" width="84" height="84">
+    <p class="org">Beyond the Exam</p>
+    <h1>Team sign in</h1>
+    <label>Login ID<input name="id" autocomplete="username" autocapitalize="none" required></label>
+    <label>Password<input name="pw" type="password" autocomplete="current-password" required></label>
+    <button class="primary">Sign in</button>
+    <p class="error" id="loginError" role="alert"></p>
+    <p class="hint">Forgot your password? Ask an admin.</p>
+  </form>
+</main>
+<div id="app" hidden>
+  <aside>
+    <div class="brand"><img src="logo.svg" alt="" width="40" height="40"><strong>Beyond the Exam</strong></div>
+    <nav id="nav"></nav>
+    <div class="account">
+      <p><b id="who"></b><span id="role"></span></p>
+      <button type="button" id="theme">Light / dark</button>
+      <button type="button" id="refresh">Refresh</button>
+      <button type="button" id="password">Password</button>
+      <button type="button" id="signout">Sign out</button>
+    </div>
+  </aside>
+  <div class="wrap">
+    <div class="titlebar"><h1 id="heading"></h1><button type="button" id="newTask" class="primary" hidden>+ New task</button></div>
+    <p class="error" id="appError" role="alert"></p>
+    <div id="view"></div>
+  </div>
+</div>
+<dialog id="editor"><form id="taskForm"></form></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
